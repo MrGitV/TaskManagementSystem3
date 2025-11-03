@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "TaskManagementWinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "TaskManagementWinUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

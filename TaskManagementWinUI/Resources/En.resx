@@ -1,0 +1,423 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AdminPanelTabHeader" xml:space="preserve">
+    <value>Admin Panel</value>
+  </data>
+  <data name="EnterPasswordError" xml:space="preserve">
+    <value>Please enter password</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="LoginError" xml:space="preserve">
+    <value>Invalid username or password</value>
+  </data>
+  <data name="LoginException" xml:space="preserve">
+    <value>Login error</value>
+  </data>
+  <data name="LogoutButton" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+  <data name="OpenRegistrationButton" xml:space="preserve">
+    <value>Open Registration Window</value>
+  </data>
+  <data name="PasswordField" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="ProjectsLoaded" xml:space="preserve">
+    <value>Loaded projects: {0}</value>
+  </data>
+  <data name="ProjectsLoadError" xml:space="preserve">
+    <value>Error loading projects</value>
+  </data>
+  <data name="RegistrationError" xml:space="preserve">
+    <value>Registration error</value>
+  </data>
+  <data name="RegistrationSuccess" xml:space="preserve">
+    <value>User successfully registered</value>
+  </data>
+  <data name="RetryLoginPrompt" xml:space="preserve">
+    <value>Invalid credentials. Please try again.</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Task Management System</value>
+  </data>
+  <data name="TasksLoaded" xml:space="preserve">
+    <value>Loaded tasks: {0} for project {1}</value>
+  </data>
+  <data name="TasksLoadError" xml:space="preserve">
+    <value> Error loading tasks</value>
+  </data>
+  <data name="TasksTabHeader" xml:space="preserve">
+    <value>My Tasks</value>
+  </data>
+  <data name="UsernameExistsError" xml:space="preserve">
+    <value>User with this username already exists</value>
+  </data>
+  <data name="UsernameField" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="UserRegistrationHeader" xml:space="preserve">
+    <value>User Registration</value>
+  </data>
+  <data name="LoginHeader" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="FullNameField" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="RoleField" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="RegisterButton" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="ExitButton" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="ServerField" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="DatabaseField" xml:space="preserve">
+    <value>Database</value>
+  </data>
+  <data name="ConnectionError" xml:space="preserve">
+    <value>Connection error: {0}</value>
+  </data>
+  <data name="DatabaseNotFoundError" xml:space="preserve">
+    <value>Database not found or inaccessible.</value>
+  </data>
+  <data name="InvalidCredentialsError" xml:space="preserve">
+    <value>Invalid username or password.</value>
+  </data>
+  <data name="PleaseEnterServer" xml:space="preserve">
+    <value>Please enter server name.</value>
+  </data>
+  <data name="PleaseEnterDatabase" xml:space="preserve">
+    <value>Please enter database name.</value>
+  </data>
+  <data name="Monday" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>Tue</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>Wed</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>Thu</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>Sat</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>Sun</value>
+  </data>
+  <data name="RegisterUserButton" xml:space="preserve">
+    <value>Register User</value>
+  </data>
+  <data name="ManageTasksButton" xml:space="preserve">
+    <value>Manage Tasks</value>
+  </data>
+  <data name="ConfirmDeleteUserMessage" xml:space="preserve">
+    <value>Are you sure you want to delete user '{0}'?</value>
+  </data>
+  <data name="ConfirmDeletionCaption" xml:space="preserve">
+    <value>Confirm Deletion</value>
+  </data>
+  <data name="DeleteUserToolTip" xml:space="preserve">
+    <value>Delete user</value>
+  </data>
+  <data name="TasksOnDate" xml:space="preserve">
+    <value>Tasks on {0}</value>
+  </data>
+  <data name="Month1" xml:space="preserve">
+    <value>January</value>
+  </data>
+  <data name="Month2" xml:space="preserve">
+    <value>February</value>
+  </data>
+  <data name="Month3" xml:space="preserve">
+    <value>March</value>
+  </data>
+  <data name="Month4" xml:space="preserve">
+    <value>April</value>
+  </data>
+  <data name="Month5" xml:space="preserve">
+    <value>May</value>
+  </data>
+  <data name="Month6" xml:space="preserve">
+    <value>June</value>
+  </data>
+  <data name="Month7" xml:space="preserve">
+    <value>July</value>
+  </data>
+  <data name="Month8" xml:space="preserve">
+    <value>August</value>
+  </data>
+  <data name="Month9" xml:space="preserve">
+    <value>September</value>
+  </data>
+  <data name="Month10" xml:space="preserve">
+    <value>October</value>
+  </data>
+  <data name="Month11" xml:space="preserve">
+    <value>November</value>
+  </data>
+  <data name="Month12" xml:space="preserve">
+    <value>December</value>
+  </data>
+  <data name="AddCommentButton" xml:space="preserve">
+    <value>Add Comment</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SendButton" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="Tasks" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="TaskDetails" xml:space="preserve">
+    <value>Task Details</value>
+  </data>
+  <data name="TaskCount" xml:space="preserve">
+    <value>Task Count</value>
+  </data>
+  <data name="DueDate" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Assigned" xml:space="preserve">
+    <value>Assigned</value>
+  </data>
+  <data name="Comments" xml:space="preserve">
+    <value>Comments</value>
+  </data>
+  <data name="CommentAddedSuccess" xml:space="preserve">
+    <value>Comment added successfully</value>
+  </data>
+  <data name="CommentAddError" xml:space="preserve">
+    <value>Error adding comment</value>
+  </data>
+  <data name="TaskUpdatedSuccess" xml:space="preserve">
+    <value>Task updated successfully</value>
+  </data>
+  <data name="TaskSaveError" xml:space="preserve">
+    <value>Error saving task</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="NewTaskTitle" xml:space="preserve">
+    <value>New Task</value>
+  </data>
+  <data name="TaskAddedSuccess" xml:space="preserve">
+    <value>Task added successfully.</value>
+  </data>
+  <data name="AssignedUser" xml:space="preserve">
+    <value>Assigned User:</value>
+  </data>
+  <data name="MarkAsCompleted" xml:space="preserve">
+    <value>Mark as Completed</value>
+  </data>
+  <data name="AddNewTaskPlaceholder" xml:space="preserve">
+    <value>[+] Add New Task</value>
+  </data>
+  <data name="ConfirmDeleteTaskMessage" xml:space="preserve">
+    <value>Are you sure you want to delete task '{0}'? </value>
+  </data>
+  <data name="NoButton" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="YesButton" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Tags" xml:space="preserve">
+    <value>Tags (comma-separated)</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Sort by:</value>
+  </data>
+  <data name="Status_InProgress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="Status_AwaitingReview" xml:space="preserve">
+    <value>Awaiting Review</value>
+  </data>
+  <data name="Status_NeedsWork" xml:space="preserve">
+    <value>Needs Work</value>
+  </data>
+  <data name="Status_Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="TagsLabel" xml:space="preserve">
+    <value>Tags (comma-separated)</value>
+  </data>
+  <data name="TaskListHeader" xml:space="preserve">
+    <value>Task List</value>
+  </data>
+  <data name="SortBy_DueDate" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="SortBy_Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="SortBy_Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="SearchByTitleOrTag" xml:space="preserve">
+    <value>Search by title, or #tag...</value>
+  </data>
+  <data name="AssignedUserHeader" xml:space="preserve">
+    <value>Assigned User</value>
+  </data>
+  <data name="ActionsHeader" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="AddCommentPlaceholder" xml:space="preserve">
+    <value>Add a comment...</value>
+  </data>
+  <data name="DeleteTaskToolTip" xml:space="preserve">
+    <value>Delete task</value>
+  </data>
+  <data name="RefreshButton" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+</root>

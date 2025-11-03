@@ -1,0 +1,27 @@
+<Application
+    x:Class="TaskManagementWinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:TaskManagementWinUI.Infrastructure.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <ResourceDictionary Source="/UI/Styles/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:StringToBrushConverter x:Key="StringToBrushConverter"/>
+            <converters:NotNullToBoolConverter x:Key="NotNullToBoolConverter"/>
+            <converters:IntToBoolConverter x:Key="IntToBoolConverter"/>
+            <converters:StringToVisibilityConverter x:Key="StringToVisibilityConverter"/>
+            <converters:BoolToFontWeightConverter x:Key="BoolToFontWeightConverter"/>
+            <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter"/>
+            <converters:TaskStatusToBrushConverter x:Key="TaskStatusToBrushConverter"/>
+            <converters:DateTimeToTimeSpanConverter x:Key="DateTimeToTimeSpanConverter"/>
+            <converters:TaskStatusToStringConverter x:Key="TaskStatusToStringConverter"/>
+            <converters:StringJoinConverter x:Key="StringJoinConverter"/>
+            <converters:DateTimeFormatConverter x:Key="DateTimeFormatConverter"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

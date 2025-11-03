@@ -1,0 +1,85 @@
+﻿<Page
+    x:Class="TaskManagementWinUI.UI.Views.Pages.TaskListPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:infra="using:TaskManagementWinUI.Infrastructure.Localization"
+    xmlns:viewmodels="using:TaskManagementWinUI.UI.ViewModels"
+    x:Name="PageRoot"
+    mc:Ignorable="d">
+    <Grid RowSpacing="10" Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Style="{ThemeResource HeaderTextBlockStyle}" Text="{infra:Translate Key=TaskListHeader}"/>
+        <CommandBar Grid.Row="1" 
+                    OverflowButtonVisibility="Collapsed" 
+                    DefaultLabelPosition="Right" 
+                    Background="Transparent"
+                    Visibility="{x:Bind ViewModel.IsAdmin, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}">
+            <AppBarButton Label="{infra:Translate Key=AddNewTaskPlaceholder}" Icon="Add" Command="{x:Bind ViewModel.AddNewTaskCommand}"/>
+        </CommandBar>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+            <TextBox PlaceholderText="{infra:Translate Key=SearchByTitleOrTag}" 
+                     Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     MinWidth="300"/>
+            <ComboBox Header="{infra:Translate Key=SortBy}"
+                      ItemsSource="{x:Bind ViewModel.SortOptions, Mode=OneWay}"
+                      SelectedValue="{x:Bind ViewModel.SelectedSort, Mode=TwoWay}"
+                      DisplayMemberPath="DisplayName"
+                      SelectedValuePath="InternalName"
+                      MinWidth="150"/>
+        </StackPanel>
+        <ListView Grid.Row="3" 
+                  ItemsSource="{x:Bind ViewModel.FilteredTasks, Mode=OneWay}" 
+                  Margin="0,10,0,0"
+                  IsItemClickEnabled="True"
+                  ItemClick="TaskListView_ItemClick">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="viewmodels:TaskViewModel">
+                    <Grid Padding="5" ColumnSpacing="15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{x:Bind Description}" Opacity="0.8" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{infra:Translate Key=DueDate}"/>
+                            <TextBlock Text="{x:Bind DueDate, Converter={StaticResource DateTimeFormatConverter}, Mode=OneWay}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{infra:Translate Key=TagsLabel}"/>
+                            <TextBlock Text="{x:Bind Tags, Converter={StaticResource StringJoinConverter}}" Opacity="0.7"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" VerticalAlignment="Center" 
+                                    Visibility="{Binding DataContext.IsAdmin, ElementName=PageRoot, Converter={StaticResource BoolToVisibilityConverter}}">
+                            <TextBlock Text="{infra:Translate Key=AssignedUserHeader}"/>
+                            <TextBlock Text="{x:Bind AssignedToUser.FullName, Mode=OneWay, FallbackValue='Unassigned'}" Opacity="0.7"/>
+                        </StackPanel>
+                        <Button Grid.Column="4" 
+                                VerticalAlignment="Center"
+                                Command="{Binding DataContext.DeleteTaskCommand, ElementName=PageRoot}"
+                                CommandParameter="{Binding}"
+                                Visibility="{Binding DataContext.IsAdmin, ElementName=PageRoot, Converter={StaticResource BoolToVisibilityConverter}}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Padding="8"
+                                ToolTipService.ToolTip="{infra:Translate Key=DeleteTaskToolTip}">
+                            <FontIcon Glyph="&#xE711;" Foreground="{ThemeResource SystemControlErrorTextForegroundBrush}"/>
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

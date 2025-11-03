@@ -1,0 +1,79 @@
+﻿<Page
+    x:Class="TaskManagementWinUI.UI.Views.Pages.AdminPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:infra="using:TaskManagementWinUI.Infrastructure.Localization"
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
+    xmlns:viewmodels="using:TaskManagementWinUI.UI.ViewModels"
+    mc:Ignorable="d"
+    x:Name="AdminPageRoot">
+    <Grid RowSpacing="10" Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Style="{ThemeResource HeaderTextBlockStyle}" Text="{infra:Translate Key=AdminPanelTabHeader}" Margin="0,0,0,10"/>
+        <CommandBar Grid.Row="1" OverflowButtonVisibility="Collapsed" DefaultLabelPosition="Right" Background="Transparent">
+            <AppBarButton Label="{infra:Translate Key=OpenRegistrationButton}" Icon="AddFriend" Click="RegisterButton_Click"/>
+            <AppBarButton Label="Refresh" Icon="Refresh" Command="{x:Bind ViewModel.RefreshCommand}"/>
+        </CommandBar>
+        <ScrollViewer Grid.Row="2" VerticalScrollMode="Auto" VerticalScrollBarVisibility="Auto">
+            <controls:DataGrid
+                x:Name="AdminDataGrid"
+                ItemsSource="{x:Bind ViewModel.Users, Mode=OneWay}"
+                AutoGenerateColumns="False"
+                CanUserSortColumns="True"
+                IsReadOnly="True"
+                HorizontalAlignment="Stretch">
+                <controls:DataGrid.Columns>
+                    <controls:DataGridTextColumn Header="{x:Bind ViewModel.UsernameHeader, Mode=OneWay}" 
+                                                 Binding="{Binding Username}" 
+                                                 Width="Auto"/>
+                    <controls:DataGridTextColumn Header="{x:Bind ViewModel.FullNameHeader, Mode=OneWay}" 
+                                                 Binding="{Binding FullName}" 
+                                                 Width="*"/>
+                    <controls:DataGridTextColumn Header="{x:Bind ViewModel.TaskCountHeader, Mode=OneWay}" 
+                                                 Binding="{Binding TaskCount}" 
+                                                 Width="SizeToHeader"/>
+                    <controls:DataGridTemplateColumn Header="{x:Bind ViewModel.ActionsHeader, Mode=OneWay}" 
+                                                     Width="*">
+                        <controls:DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="viewmodels:UserViewModel">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button ToolTipService.ToolTip="{infra:Translate Key=ManageTasksButton}" 
+                                            Command="{Binding DataContext.OpenAssignmentCommand, ElementName=AdminPageRoot}"
+                                            CommandParameter="{Binding}"
+                                            Background="{ThemeResource SystemControlBackgroundAccentBrush}"
+                                            Foreground="White"
+                                            Padding="12,6">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <FontIcon Glyph="&#xE77B;" FontSize="12"/>
+                                            <TextBlock Text="{infra:Translate Key=ManageTasksButton}" 
+                                                       Margin="4,0,0,0"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button ToolTipService.ToolTip="{infra:Translate Key=DeleteUserToolTip}" 
+                                            Command="{Binding DataContext.DeleteUserCommand, ElementName=AdminPageRoot}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource CancelButton}"
+                                            Padding="12,6">
+                                        <StackPanel Orientation="Horizontal" Spacing="4">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="12"/>
+                                            <TextBlock Text="{infra:Translate Key=DeleteUserToolTip}" 
+                                                       Margin="4,0,0,0"
+                                                       VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </controls:DataGridTemplateColumn.CellTemplate>
+                    </controls:DataGridTemplateColumn>
+                </controls:DataGrid.Columns>
+            </controls:DataGrid>
+        </ScrollViewer>
+    </Grid>
+</Page>
