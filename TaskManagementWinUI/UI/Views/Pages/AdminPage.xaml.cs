@@ -3,8 +3,6 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using System;
-using System.Linq;
-using TaskManagementWinUI.Infrastructure.Localization;
 using TaskManagementWinUI.Services.Interfaces;
 using TaskManagementWinUI.UI.ViewModels;
 
@@ -64,6 +62,24 @@ namespace TaskManagementWinUI.UI.Views.Pages
         private void AdminPage_Unloaded(object sender, RoutedEventArgs e)
         {
             ViewModel.Dispose();
+        }
+
+        // Handles the click event for the assign tasks button, executing the open assignment command for the user.
+        private void AssignTasksButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is FrameworkElement button && button.DataContext is UserViewModel userViewModel)
+            {
+                ViewModel.OpenAssignmentCommand.Execute(userViewModel);
+            }
+        }
+
+        // Handles the click event for the delete user button, executing the delete user command for the user.
+        private void DeleteUserButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is FrameworkElement button && button.DataContext is UserViewModel userViewModel)
+            {
+                ViewModel.DeleteUserCommand.Execute(userViewModel);
+            }
         }
     }
 }

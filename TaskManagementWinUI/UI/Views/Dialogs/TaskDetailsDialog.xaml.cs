@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using TaskManagementWinUI.Infrastructure.Localization;
 using TaskManagementWinUI.Services.Interfaces;
@@ -30,22 +31,20 @@ namespace TaskManagementWinUI.UI.Views.Dialogs
             deferral.Complete();
         }
 
-        // Handles the delete button click to show a confirmation dialog.
-        private async void DeleteButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+        // Handles delete task from list button click
+        private async void DeleteTaskFromList_Click(object sender, RoutedEventArgs e)
         {
-            if (ViewModel.SelectedTask == null) return;
+            if (sender is not FrameworkElement { DataContext: TaskEditorViewModel taskVM }) return;
 
-            var message = string.Format(TranslationSource.Instance["ConfirmDeleteTaskMessage"], ViewModel.SelectedTask.Title);
+            var message = string.Format(TranslationSource.Instance["ConfirmDeleteTaskMessage"], taskVM.Title);
             var title = TranslationSource.Instance["ConfirmDeletionCaption"];
-            var confirmed = await _dialogService.ShowConfirmationDialogAsync(title, message);
+            bool confirmed = await _dialogService.ShowConfirmationDialogAsync(title, message);
 
             if (confirmed)
             {
-                if (await ViewModel.DeleteTaskAsync())
-                {
-                    IsDataChanged = true;
-                    Hide();
-                }
+                ViewModel.SelectedTask = taskVM;
+                await ViewModel.DeleteTaskAsync();
+                IsDataChanged = true;
             }
         }
     }

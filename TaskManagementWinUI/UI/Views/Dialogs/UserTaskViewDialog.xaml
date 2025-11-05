@@ -11,115 +11,119 @@
     CloseButtonText="{infra:Translate Key=CloseButton}"
     DefaultButton="Close"
     MaxWidth="900"
-    MinWidth="600">
-    <Grid ColumnSpacing="15" Margin="10">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1*"/>
-            <ColumnDefinition Width="2*"/>
-        </Grid.ColumnDefinitions>
-        <ListView Grid.Column="0" 
-                  ItemsSource="{x:Bind ViewModel.Tasks}"
-                  SelectedItem="{x:Bind ViewModel.SelectedTask, Mode=TwoWay}"
-                  DisplayMemberPath="Title"
-                  MaxWidth="300"/>
-        <Grid Grid.Column="1">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="*"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-
-            <ScrollViewer Grid.Row="0" 
-                          IsEnabled="{x:Bind ViewModel.SelectedTask, Converter={StaticResource NotNullToBoolConverter}, Mode=OneWay}"
-                          VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled"
-                          Margin="0,0,0,10">
-                <StackPanel Spacing="10">
-                    <TextBlock Text="{x:Bind ViewModel.SelectedTask.Title, Mode=OneWay}" 
-                               Style="{ThemeResource TitleTextBlockStyle}"
-                               TextWrapping="Wrap"/>
-                    <TextBlock>
-                        <Run Text="{infra:Translate Key=DueDate}" FontWeight="SemiBold"/>
-                        <Run Text=":"/>
-                        <Run Text="{x:Bind ViewModel.SelectedTask.DueDate, Mode=OneWay}"/>
-                    </TextBlock>
-                    <TextBlock Text="{infra:Translate Key=Description}" 
-                               Style="{ThemeResource SubtitleTextBlockStyle}"/>
-                    <TextBlock Text="{x:Bind ViewModel.SelectedTask.Description, Mode=OneWay}" 
-                               TextWrapping="Wrap" MinHeight="80"/>
-
-                    <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-                            CornerRadius="8" 
-                            Padding="15" 
-                            Margin="0,20,0,0"
-                            MaxWidth="600">
-                        <StackPanel Spacing="10">
-                            <TextBlock Text="{infra:Translate Key=Comments}" 
-                                       Style="{ThemeResource SubtitleTextBlockStyle}"
-                                       FontWeight="Bold"/>
-                            <ScrollViewer MaxHeight="200" 
-                                          HorizontalScrollBarVisibility="Auto"
-                                          VerticalScrollBarVisibility="Auto"
-                                          Margin="-10,-5,-10,0">
-                                <ListView ItemsSource="{x:Bind ViewModel.Comments, Mode=OneWay}"
-                                          Background="Transparent"
-                                          BorderThickness="0"
-                                          Padding="0"
-                                          ScrollViewer.VerticalScrollBarVisibility="Disabled">
-                                    <ListView.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
-                                                    CornerRadius="6"
-                                                    Margin="0,5"
-                                                    Padding="10"
-                                                    MaxWidth="550">
-                                                <StackPanel Spacing="4">
-                                                    <TextBlock TextWrapping="Wrap">
-                                                        <Run Text="{Binding Author.FullName, FallbackValue='Unknown'}" 
-                                                             FontWeight="SemiBold"/>
-                                                        <Run Text=" - "/>
-                                                        <Run Text="{Binding SentAt, Converter={StaticResource DateTimeFormatConverter}}" 
-                                                             Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                             FontSize="12"/>
-                                                    </TextBlock>
-                                                    <TextBlock Text="{Binding Text}" 
-                                                               TextWrapping="Wrap"
-                                                               FontSize="14"
-                                                               MaxWidth="500"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ListView.ItemTemplate>
-                                </ListView>
-                            </ScrollViewer>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </ScrollViewer>
-            <Border Grid.Row="1" 
-                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
-                    CornerRadius="8" 
-                    Padding="15"
-                    MaxWidth="600">
-                <Grid ColumnSpacing="10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBox Grid.Column="0" 
-                             Text="{x:Bind ViewModel.NewCommentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             PlaceholderText="{infra:Translate Key=AddCommentPlaceholder}"
-                             AcceptsReturn="True"
-                             TextWrapping="Wrap"
-                             MinHeight="60"
-                             MaxWidth="500"/>
-                    <Button Grid.Column="1" 
-                            Content="{infra:Translate Key=AddCommentButton}" 
-                            Command="{x:Bind ViewModel.AddCommentCommand, Mode=OneWay}"
-                            VerticalAlignment="Bottom"
-                            Margin="10,0,0,0"
-                            MinWidth="100"/>
-                </Grid>
-            </Border>
+    MinWidth="400"
+    MaxHeight="700">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid ColumnSpacing="10" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            <ListView Grid.Column="0" 
+                      ItemsSource="{x:Bind ViewModel.Tasks}"
+                      SelectedItem="{x:Bind ViewModel.SelectedTask, Mode=TwoWay}"
+                      DisplayMemberPath="Title"
+                      MaxWidth="250"
+                      MinWidth="150">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="Padding" Value="5"/>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="{x:Bind ViewModel.SelectedTask.Title, Mode=OneWay}" 
+                           Style="{ThemeResource TitleTextBlockStyle}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,10"/>
+                <TextBlock Grid.Row="1">
+                    <Run Text="{infra:Translate Key=DueDate}" FontWeight="SemiBold"/>
+                    <Run Text=":"/>
+                    <Run Text="{x:Bind ViewModel.SelectedTask.DueDate, Mode=OneWay}"/>
+                </TextBlock>
+                <TextBlock Grid.Row="2" Text="{infra:Translate Key=Description}" 
+                           Style="{ThemeResource SubtitleTextBlockStyle}"
+                           Margin="0,10,0,5"/>
+                <TextBlock Grid.Row="3" Text="{x:Bind ViewModel.SelectedTask.Description, Mode=OneWay}" 
+                           TextWrapping="Wrap" 
+                           MinHeight="60"
+                           MaxHeight="120"
+                           TextTrimming="CharacterEllipsis"
+                           Margin="0,0,0,15"/>
+                <Border Grid.Row="4" 
+                        Background="{ThemeResource CardBackgroundBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8" 
+                        Padding="10"
+                        Margin="0,15,0,0">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{infra:Translate Key=Comments}" 
+                                   Style="{ThemeResource SubtitleTextBlockStyle}"
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,5"/>
+                        <ScrollViewer MaxHeight="200" 
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Auto"
+                                      Margin="0">
+                            <ListView ItemsSource="{x:Bind ViewModel.Comments, Mode=OneWay}"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      Padding="0">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{ThemeResource CardBackgroundSecondaryBrush}"
+                                                CornerRadius="6"
+                                                Margin="0,4"
+                                                Padding="8">
+                                            <StackPanel Spacing="3">
+                                                <TextBlock TextWrapping="Wrap">
+                                                    <Run Text="{Binding Author.FullName, FallbackValue='Unknown'}" 
+                                                         FontWeight="SemiBold"/>
+                                                    <Run Text=" - "/>
+                                                    <Run Text="{Binding SentAt, Converter={StaticResource DateTimeFormatConverter}}" 
+                                                         Foreground="{ThemeResource SecondaryTextBrush}"
+                                                         FontSize="11"/>
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding Text}" 
+                                                           TextWrapping="Wrap"
+                                                           FontSize="13"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+                        </ScrollViewer>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" 
+                                     Text="{x:Bind ViewModel.NewCommentText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     PlaceholderText="{infra:Translate Key=AddCommentPlaceholder}"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     MinHeight="40"
+                                     MaxHeight="80"/>
+                            <Button Grid.Column="1" 
+                                    Content="{infra:Translate Key=AddCommentButton}" 
+                                    Command="{x:Bind ViewModel.AddCommentCommand, Mode=OneWay}"
+                                    VerticalAlignment="Bottom"
+                                    Margin="8,0,0,0"
+                                    MinWidth="80"
+                                    Padding="8,4"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
         </Grid>
-    </Grid>
+    </ScrollViewer>
 </ContentDialog>

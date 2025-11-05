@@ -12,11 +12,26 @@
         <DataTemplate x:Key="DayCellTemplate" x:DataType="viewmodels:DayCellViewModel">
             <Grid BorderBrush="LightGray" BorderThickness="1,0,0,1" MinHeight="120" Padding="5" 
                   Background="{x:Bind BackgroundColor}">
-                <StackPanel>
-                    <TextBlock Text="{x:Bind DayNumber}" 
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                               Text="{x:Bind DayNumber}" 
                                FontWeight="{x:Bind IsToday, Converter={StaticResource BoolToFontWeightConverter}}"
-                               Foreground="{x:Bind ForegroundColor}"/>
-                    <ItemsRepeater ItemsSource="{x:Bind DisplayTasks}" Margin="0,5,0,0">
+                               Foreground="{x:Bind ForegroundColor}"
+                               VerticalAlignment="Top"
+                               Margin="0,0,0,5"/>
+                    <ItemsRepeater Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                   ItemsSource="{x:Bind DisplayTasks}" 
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Top"
+                                   Margin="15,0,0,5">
                         <ItemsRepeater.Layout>
                             <StackLayout Orientation="Vertical" Spacing="2"/>
                         </ItemsRepeater.Layout>
@@ -26,7 +41,8 @@
                             </DataTemplate>
                         </ItemsRepeater.ItemTemplate>
                     </ItemsRepeater>
-                </StackPanel>
+                </Grid>
+                <ContentControl Grid.Row="1" VerticalAlignment="Top"/>
             </Grid>
         </DataTemplate>
     </Page.Resources>
@@ -54,7 +70,7 @@
                     VerticalAlignment="Center"
                     Margin="0,0,10,0"/>
         </Grid>
-        <Grid Grid.Row="1" ColumnSpacing="5" Padding="5" Background="AliceBlue">
+        <Grid Grid.Row="1" ColumnSpacing="5" Padding="5" Background="{ThemeResource CardBackgroundSecondaryBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>

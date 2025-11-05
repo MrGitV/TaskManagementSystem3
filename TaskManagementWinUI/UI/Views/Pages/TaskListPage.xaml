@@ -7,7 +7,8 @@
     xmlns:infra="using:TaskManagementWinUI.Infrastructure.Localization"
     xmlns:viewmodels="using:TaskManagementWinUI.UI.ViewModels"
     x:Name="PageRoot"
-    mc:Ignorable="d">
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
     <Grid RowSpacing="10" Padding="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -15,7 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <TextBlock Grid.Row="0" Style="{ThemeResource HeaderTextBlockStyle}" Text="{infra:Translate Key=TaskListHeader}"/>
+        <TextBlock Grid.Row="0" Style="{StaticResource HeaderTextBlockStyle}" Text="{infra:Translate Key=TaskListHeader}"/>
         <CommandBar Grid.Row="1" 
                     OverflowButtonVisibility="Collapsed" 
                     DefaultLabelPosition="Right" 
@@ -75,7 +76,7 @@
                                 BorderThickness="0"
                                 Padding="8"
                                 ToolTipService.ToolTip="{infra:Translate Key=DeleteTaskToolTip}">
-                            <FontIcon Glyph="&#xE711;" Foreground="{ThemeResource SystemControlErrorTextForegroundBrush}"/>
+                            <FontIcon Glyph="&#xE711;" Foreground="{ThemeResource DangerBrush}"/>
                         </Button>
                     </Grid>
                 </DataTemplate>

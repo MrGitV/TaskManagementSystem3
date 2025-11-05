@@ -18,6 +18,7 @@ namespace TaskManagementWinUI.UI.ViewModels.Dialogs
         private readonly IDialogService _dialogService;
         private TaskEditorViewModel? _selectedTask;
         private string _newCommentText = string.Empty;
+        public bool IsDataChanged { get; private set; }
 
         public DateTimeOffset Date { get; }
         public ObservableCollection<TaskEditorViewModel> Tasks { get; } = [];
@@ -127,6 +128,7 @@ namespace TaskManagementWinUI.UI.ViewModels.Dialogs
         // Handles logic when a different task is selected from the list.
         private void OnTaskSelected()
         {
+            NewCommentText = string.Empty;
             _ = LoadCommentsForSelectedTaskAsync();
             RaiseAllCommandsCanExecuteChanged();
             OnPropertyChanged(nameof(SelectedTaskDate));
@@ -190,6 +192,8 @@ namespace TaskManagementWinUI.UI.ViewModels.Dialogs
                     };
                     await _taskService.UpdateTaskAsync(request);
                 }
+                IsDataChanged = true;
+                await AppMessenger.NotifyTaskDataChanged();
             }
             catch (Exception ex)
             {
@@ -219,6 +223,7 @@ namespace TaskManagementWinUI.UI.ViewModels.Dialogs
                         AddNewTask();
                     }
                     OnPropertyChanged(nameof(Tasks));
+                    IsDataChanged = true;
                     await AppMessenger.NotifyTaskDataChanged();
                     return true;
                 }

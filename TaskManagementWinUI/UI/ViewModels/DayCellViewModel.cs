@@ -28,7 +28,7 @@ namespace TaskManagementWinUI.UI.ViewModels
             get
             {
                 if (!IsEmpty && IsHovered) return new SolidColorBrush(Color.FromArgb(255, 220, 220, 220));
-                if (IsEmpty) return new SolidColorBrush(Colors.Transparent);
+                if (IsEmpty) return new SolidColorBrush(Color.FromArgb(255, 240, 240, 240));
                 if (IsToday) return new SolidColorBrush(Colors.LightBlue);
                 return new SolidColorBrush(Colors.White);
             }
